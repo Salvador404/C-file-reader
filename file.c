@@ -33,7 +33,7 @@ int main (){
         total+=size;
     }while(size==4096);
 
-
+    fclose(file);
     free(file_content);
     return 0;
 }
