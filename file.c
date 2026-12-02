@@ -5,7 +5,7 @@
 #include <sys/types.h>
 #include <unistd.h>
 ////////////////////////////////////////////////////////////////
-int get_file_info(char * name, const struct stat *info){
+int get_file_info(char * name,  struct stat *info){
     if(stat(name , info))
         return -1;
     return 0;
@@ -46,6 +46,7 @@ int main (){
         goto error;
     }
     
+    fwrite(file_content, sizeof(char), fileinfo.st_size, stdout);
     return 0;
 error:
     free(file_content);
