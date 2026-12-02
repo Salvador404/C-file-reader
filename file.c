@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <string.h>
+#include <sys/types.h>
+#include <unistd.h>
 
 
 int main (){
@@ -24,7 +26,7 @@ int main (){
         exit(1);
     }
     
-    char buffer [4096];
+    char buffer [fileinfo.st_blksize];
     size_t size;
     size_t total=0;
     do{
